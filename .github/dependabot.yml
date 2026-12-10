@@ -3,6 +3,7 @@ updates:
 - package-ecosystem: nuget
   directories:
     - "src/Pure.RelationalSchema.Storage.Abstractions"
+    - "src/Tests/Pure.RelationalSchema.Storage.Abstractions.Tests"
   schedule:
     interval: daily
 - package-ecosystem: "github-actions"
