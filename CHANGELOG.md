@@ -6,6 +6,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Documented
+
+- `IStoredTableDataSet` remarks and a README section, "Querying on .NET 10 and
+  later", explain the CS0121 ambiguous-call error that LINQ operators raise on
+  .NET 10 and later and show how to avoid it: assign or cast the data set to
+  `IQueryable<IRow>` (or call `AsQueryable()`) for a translated query, or to
+  `IAsyncEnumerable<IRow>` for async streaming. The interface is unchanged.
+
+### Changed
+
+- The XML documentation file is now packed into the NuGet package, so the
+  remarks show up in IDEs.
+
 ## [0.1.0-preview.4.2.0] — 2026-11-11
 
 ### Added
