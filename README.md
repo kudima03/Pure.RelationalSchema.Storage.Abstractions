@@ -69,3 +69,45 @@ async Task ReadAll(IStoredSchemaDataSet dataSet)
     }
 }
 ```
+
+## Querying on .NET 10 and later
+
+`IStoredTableDataSet` is both an `IQueryable<IRow>` and an `IAsyncEnumerable<IRow>`. Since
+.NET 10, `System.Linq.Queryable` and `System.Linq.AsyncEnumerable` define the same operators,
+so calling `Where`, `Select` or query syntax directly on the data set does not compile:
+
+```
+error CS0121: The call is ambiguous between the following methods or properties:
+'System.Linq.AsyncEnumerable.Where<TSource>(IAsyncEnumerable<TSource>, Func<TSource, bool>)'
+and 'System.Linq.Queryable.Where<TSource>(IQueryable<TSource>, Expression<Func<TSource, bool>>)'
+```
+
+The same happens on earlier targets when the `System.Linq.AsyncEnumerable` package is
+referenced. Choose the interface first, then apply the operators.
+
+For a query that the data set's provider translates (all target frameworks):
+
+```csharp
+IQueryable<IRow> query = rows;
+IQueryable<IRow> filtered = query.Where(row => row.Cells.Count > 0);
+
+((IQueryable<IRow>)rows).Where(row => row.Cells.Count > 0);
+rows.AsQueryable().Where(row => row.Cells.Count > 0);
+
+from row in (IQueryable<IRow>)rows
+where row.Cells.Count > 0
+select row;
+```
+
+For async streaming:
+
+```csharp
+// .NET 10 and later, or with the System.Linq.AsyncEnumerable package
+((IAsyncEnumerable<IRow>)rows).Where(row => row.Cells.Count > 0);
+
+// all target frameworks
+await foreach (IRow row in rows)
+{
+    Console.WriteLine(row.Cells.Count);
+}
+```

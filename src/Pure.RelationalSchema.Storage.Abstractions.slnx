@@ -2,5 +2,8 @@
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Pure.RelationalSchema.Storage.Abstractions.Tests/Pure.RelationalSchema.Storage.Abstractions.Tests.csproj" />
+  </Folder>
   <Project Path="Pure.RelationalSchema.Storage.Abstractions/Pure.RelationalSchema.Storage.Abstractions.csproj" />
 </Solution>
