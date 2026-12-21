@@ -23,3 +23,5 @@ jobs:
       run: dotnet build --no-restore -warnaserror /p:RunAnalyzers=true
     - name: Code style check
       run: dotnet format --verify-no-changes
+    - name: Test
+      run: dotnet test --no-build --verbosity normal --logger trx
